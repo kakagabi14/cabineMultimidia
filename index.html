@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cabine Multimídia</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <h1>Cabine Multimídia</h1>
+
+  <div class="container">
+    <!-- FERRAMENTAS -->
+    <div class="bloco bloco-esquerdo">
+      <h2>Ferramentas</h2>
+
+      <label for="modo">Modo</label>
+      <select id="modo">
+        <option value="foto">Foto</option>
+        <option value="video">Vídeo</option>
+      </select>
+
+      <h3>Efeitos & Espelho</h3>
+      <div class="row">
+        <select id="efeito">
+          <option value="normal">Normal</option>
+          <option value="pb">Preto & Branco</option>
+          <option value="vintage">Vintage</option>
+        </select>
+        <button id="btnEspelho" title="Espelhar">Espelhar</button>
+      </div>
+
+      <h3>Molduras</h3>
+      <select id="moldura">
+        <option value="nenhuma">Nenhuma</option>
+        <option value="classica">Clássica</option>
+        <option value="moderna">Moderna</option>
+        <option value="divertida">Divertida</option>
+      </select>
+
+      <h3>Adesivos (clique para adicionar, arraste para posicionar)</h3>
+      <div id="painel-adesivos">
+        <button class="adesivo">😎</button>
+        <button class="adesivo">❤️</button>
+        <button class="adesivo">🌸</button>
+        <button class="adesivo">🎉</button>
+        <button class="adesivo">🐱</button>
+        <button class="adesivo">👓</button>
+        <button class="adesivo">😜</button>
+        <button class="adesivo">🍕</button>
+        <button class="adesivo">🎈</button>
+        <button class="adesivo">⭐</button>
+      </div>
+    </div>
+
+    <!-- CAMERA (MEIO) -->
+    <div class="bloco bloco-meio">
+      <h2 id="titulo-ao-vivo">Ao Vivo</h2>
+
+      <div class="video-wrapper">
+        <video id="webcam" autoplay muted playsinline></video>
+        <!-- canvas overlay: adesivos que o usuário posiciona antes da captura/gravação -->
+        <canvas id="overlay" width="480" height="360" class="overlay-canvas"></canvas>
+      </div>
+
+      <canvas id="hidden-capture" width="480" height="360" style="display:none;"></canvas>
+
+      <div class="controles" id="controles-foto">
+        <button id="btnLigar">Ligar</button>
+        <button id="btnTirar">Tirar Foto</button>
+        <button id="btnDesligar">Desligar</button>
+      </div>
+
+      <div class="controles" id="controles-video" style="display:none;">
+        <button id="btnLigarVideo">Ligar</button>
+        <button id="btnGravar">Gravar</button>
+        <button id="btnPausar">Pausar</button>
+        <button id="btnEncerrar">Encerrar</button>
+        <button id="btnDesligarVideo">Desligar</button>
+      </div>
+
+      <p id="feedback"></p>
+    </div>
+
+    <!-- RESULTADO (DIREITA) -->
+    <div class="bloco bloco-direito">
+      <h2>Resultado</h2>
+      <div id="saida">
+        <!-- foto resultará em um canvas editável -->
+        <!-- vídeo resultará em um video element com um canvas overlay editável -->
+      </div>
+      <div class="row">
+        <button id="btnSalvar">Baixar</button>
+        <button id="btnEditarResultado">Editar no Resultado</button>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
